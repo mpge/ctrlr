@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { loadBindings } from '@ctrlr/bindings';
 import { ControllerManager } from '@ctrlr/controller-input';
 import { Engine } from '@ctrlr/core';
@@ -9,6 +9,11 @@ import type { Command } from 'commander';
 import { loadConfig, specsFromConfig } from '../config.js';
 import { startIpcServer } from '../ipc/server.js';
 import { ipcEndpoint, pidFile, runtimeDir } from '../runtime-paths.js';
+import {
+  RUNTIME_FILE_MODE,
+  ensurePrivateDirectory,
+  setPrivateFileMode,
+} from '../runtime-security.js';
 
 export function registerStartCommand(program: Command): void {
   program
@@ -44,8 +49,12 @@ export function registerStartCommand(program: Command): void {
         { controllers, paneHost },
       );
 
-      await mkdir(runtimeDir(cwd), { recursive: true });
-      await writeFile(pidFile(cwd), String(process.pid), 'utf8');
+      await ensurePrivateDirectory(runtimeDir(cwd));
+      await writeFile(pidFile(cwd), String(process.pid), {
+        encoding: 'utf8',
+        mode: RUNTIME_FILE_MODE,
+      });
+      await setPrivateFileMode(pidFile(cwd));
 
       let ipcServer: import('node:net').Server | undefined;
       if (options.ipc) {

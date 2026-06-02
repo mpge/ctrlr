@@ -1,7 +1,8 @@
-import { mkdir, rm } from 'node:fs/promises';
+import { rm } from 'node:fs/promises';
 import net, { type Server, type Socket } from 'node:net';
 import path from 'node:path';
 import type { Engine } from '@ctrlr/core';
+import { ensurePrivateDirectory, setPrivateFileMode } from '../runtime-security.js';
 import { type IpcResponse, ipcRequest } from './messages.js';
 
 export interface IpcServerOptions {
@@ -17,7 +18,7 @@ export async function startIpcServer(options: IpcServerOptions): Promise<Server>
   const { endpoint, engine } = options;
 
   if (process.platform !== 'win32') {
-    await mkdir(path.dirname(endpoint), { recursive: true });
+    await ensurePrivateDirectory(path.dirname(endpoint));
     await rm(endpoint, { force: true });
   }
 
@@ -30,6 +31,16 @@ export async function startIpcServer(options: IpcServerOptions): Promise<Server>
       resolve();
     });
   });
+
+  if (process.platform !== 'win32') {
+    try {
+      await setPrivateFileMode(endpoint);
+    } catch (err) {
+      server.close();
+      await rm(endpoint, { force: true });
+      throw err;
+    }
+  }
 
   return server;
 }
