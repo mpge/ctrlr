@@ -217,3 +217,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, code layout, and how the CI ma
 ## License
 
 MIT © [mpge](https://github.com/mpge)
+
+## Support
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mpge)
