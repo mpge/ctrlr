@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ctrlr: control your AI agents like a game controller</title>
+<meta name="description" content="Ctrlr runs a grid of terminal AI agents and lets you drive them with a USB gamepad. Face buttons answer prompts, bumpers switch panes. Open source, local-first, Linux, macOS and Windows.">
+<link rel="canonical" href="https://ctrlr.co/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ctrlr.co/">
+<meta property="og:title" content="Ctrlr: control your AI agents like a game controller">
+<meta property="og:description" content="A grid of terminal AI agents, driven with a USB gamepad. Open source and local-first.">
+<meta property="og:image" content="https://ctrlr.co/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000003">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="brand" href="/" aria-label="Ctrlr home"><img src="/wordmark.png" width="115" height="20" alt="Ctrlr"></a>
+  <nav aria-label="Primary">
+    <a href="#bindings">Bindings</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/mpge/ctrlr">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Control your AI agents like a game controller.</h1>
+      <p class="lede">Ctrlr runs a grid of terminal AI agents, such as Claude Code, Aider or any REPL, and hands you a gamepad to drive them. A answers option 1. The bumpers switch panes. You stop reaching for the keyboard every time an agent asks a question.</p>
+      <p class="actions">
+        <a class="button primary" href="#install">Install from source</a>
+        <a class="button" href="https://github.com/mpge/ctrlr">Source on GitHub</a>
+      </p>
+    </div>
+
+    <figure class="demo" id="demo" aria-labelledby="demo-caption">
+      <div class="grid" id="panes" aria-live="polite"></div>
+      <div class="statusbar">
+        <span id="pad-name">No controller. Using the buttons below.</span>
+        <span id="last-action" aria-live="polite"></span>
+      </div>
+      <div class="pad" role="group" aria-label="Controller">
+        <div class="shoulders">
+          <button type="button" class="btn shoulder" data-button="LB" aria-keyshortcuts="Q">LB</button>
+          <button type="button" class="btn shoulder" data-button="RB" aria-keyshortcuts="E">RB</button>
+        </div>
+        <div class="dpad" role="group" aria-label="D-pad">
+          <button type="button" class="btn dir up" data-button="DPAD_UP" aria-label="D-pad up, pane 1" aria-keyshortcuts="ArrowUp">▲</button>
+          <button type="button" class="btn dir right" data-button="DPAD_RIGHT" aria-label="D-pad right, pane 2" aria-keyshortcuts="ArrowRight">▶</button>
+          <button type="button" class="btn dir down" data-button="DPAD_DOWN" aria-label="D-pad down, pane 3" aria-keyshortcuts="ArrowDown">▼</button>
+          <button type="button" class="btn dir left" data-button="DPAD_LEFT" aria-label="D-pad left, pane 4" aria-keyshortcuts="ArrowLeft">◀</button>
+        </div>
+        <div class="middle">
+          <button type="button" class="btn small" data-button="BACK" aria-label="Back, interrupt">Back</button>
+          <button type="button" class="btn small" data-button="GUIDE" aria-label="Guide, clear all panes" aria-keyshortcuts="G">Guide</button>
+          <button type="button" class="btn small" data-button="START" aria-label="Start, restart agent">Start</button>
+        </div>
+        <div class="face" role="group" aria-label="Face buttons">
+          <button type="button" class="btn round y" data-button="Y" aria-label="Y, pick 4" aria-keyshortcuts="Y 4">Y</button>
+          <button type="button" class="btn round x" data-button="X" aria-label="X, pick 3" aria-keyshortcuts="X 3">X</button>
+          <button type="button" class="btn round b" data-button="B" aria-label="B, pick 2" aria-keyshortcuts="B 2">B</button>
+          <button type="button" class="btn round a" data-button="A" aria-label="A, pick 1" aria-keyshortcuts="A 1">A</button>
+        </div>
+      </div>
+      <figcaption id="demo-caption">A simulation running in your browser, with the default bindings. Press the buttons, use A, B, X, Y, Q, E and the arrow keys, or plug in a controller and press any button.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="bindings" aria-labelledby="bindings-title">
+    <div class="split">
+      <div>
+        <h2 id="bindings-title">Default bindings</h2>
+        <p>Every button maps to an action in <code>ctrlr.bindings.json</code>, a plain file you can change. It is validated when Ctrlr loads it, and its JSON schema gives you autocomplete in VS Code.</p>
+        <p class="note">The face buttons line up with the numbered choices agents ask you to pick from, so most questions take one press.</p>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>A</kbd> <kbd>B</kbd> <kbd>X</kbd> <kbd>Y</kbd></td><td>Type 1, 2, 3 or 4 and Enter into the focused pane</td></tr>
+            <tr><td><kbd>LB</kbd> <kbd>RB</kbd></td><td>Focus the previous or next pane</td></tr>
+            <tr><td>Left stick</td><td>Flick left or right to change pane, the same as the bumpers</td></tr>
+            <tr><td>D-pad</td><td>Jump straight to pane 1, 2, 3 or 4</td></tr>
+            <tr><td><kbd>Back</kbd></td><td>Send Ctrl-C to the focused pane</td></tr>
+            <tr><td><kbd>Start</kbd></td><td>Restart the focused agent</td></tr>
+            <tr><td><kbd>Guide</kbd></td><td>Send <code>clear</code> to every pane at once</td></tr>
+            <tr><td><kbd>LT</kbd> <kbd>RT</kbd></td><td>Not bound yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="what-title">
+    <div class="split">
+      <h2 id="what-title">What it does today</h2>
+      <ul class="facts">
+        <li><strong>Reads real controllers over USB.</strong> Xbox One and Series, DualShock 4 and DualSense, with a generic HID fallback for the rest.</li>
+        <li><strong>Runs each agent in a real terminal.</strong> Every pane is its own pseudo-terminal, so Claude Code, vim and htop draw properly inside it.</li>
+        <li><strong>Has a small CLI.</strong> <code>init</code>, <code>start</code>, <code>stop</code>, <code>send</code>, <code>controllers</code> and <code>bind</code>.</li>
+        <li><strong>Runs on Linux, macOS and Windows.</strong> CI builds and tests all three on every push.</li>
+        <li><strong>Stays on your machine.</strong> Nothing phones home. The CLI talks to the running grid over a local socket on macOS and Linux, or a named pipe on Windows.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="install" aria-labelledby="install-title">
+    <div class="split">
+      <div>
+        <h2 id="install-title">Install from source</h2>
+        <p>Ctrlr is not on npm yet, so for now you build it from the repository. You need Node.js 20 or later, pnpm 9 or later, and a C/C++ toolchain for the USB and terminal modules.</p>
+        <p class="note">On Linux that is <code>build-essential libudev-dev libusb-1.0-0-dev</code>. On macOS, the Xcode command-line tools. On Windows, Visual Studio Build Tools 2022 with the C++ workload. <a href="https://github.com/mpge/ctrlr/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> has the details.</p>
+      </div>
+      <div>
+        <div class="code">
+          <pre><code>git clone https://github.com/mpge/ctrlr.git
+cd ctrlr
+pnpm install
+pnpm build
+pnpm ctrlr -- init          # writes the config and bindings
+pnpm ctrlr -- controllers   # check your gamepad is found
+pnpm ctrlr -- start         # open the grid</code></pre>
+        </div>
+        <p class="note">Press Ctrl-Q to quit the grid.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <p>Ctrlr is open source under the <a href="https://github.com/mpge/ctrlr/blob/main/LICENSE">MIT license</a>. It is an independent project; the names of agents and controllers appear only to say what it works with.</p>
+  <nav aria-label="Project links">
+    <a href="https://github.com/mpge/ctrlr">Source</a>
+    <a href="https://github.com/mpge/ctrlr/issues">Issues</a>
+    <a href="https://github.com/mpge/ctrlr/blob/main/SECURITY.md">Security</a>
+  </nav>
+</footer>
+</body>
+</html>
